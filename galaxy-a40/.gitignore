@@ -1,0 +1,13 @@
+# tout est ignore par defaut : sauvegardes IMEI, firmware Samsung, ROM et journaux ne doivent jamais partir
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/AGENTS.md
+!/docs/
+!/fichiers/
+!/outils/
+vm/
+outils/*
+!outils/*.py
+!outils/*.sh
