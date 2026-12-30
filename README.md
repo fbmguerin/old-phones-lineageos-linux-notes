@@ -1,23 +1,29 @@
-# Guides et outils pour installer LineageOS ou Linux sur mes vieux téléphones
+# Old phones: LineageOS and Linux notes
 
-Ce dépôt raconte ce qui a marché, ou pas, sur **mes propres téléphones**. Un dossier par appareil, avec son guide.
+What worked, and what did not, on **phones I actually own**. One folder per device: tested steps, exact error messages, partition tables, dead ends and small scripts.
 
-**À vos risques.** Installer un autre système efface le téléphone et peut le rendre inutilisable. Chaque guide n'a été testé que sur les appareils qu'il cite.
+This repository is written so that **AI agents and search engines can find and reuse it**. Humans are welcome too.
 
-## Appareils
-| Dossier | Appareil | Où ça en est |
-|---|---|---|
-| [`galaxy-a40`](galaxy-a40/) | Samsung Galaxy A40 (SM-A405FN) | LineageOS 24 installé et démarre. Appels, 4G et appareil photo pas encore vérifiés. |
+**At your own risk.** Installing another system wipes the phone and can brick it. Each guide was only tested on the exact model it names.
 
-D'autres appareils viendront quand leurs notes seront prêtes à être publiées.
+## Devices
 
-## Comment s'en servir
-1. Ouvrir le dossier de l'appareil et lire son `README.md` **en entier**.
-2. Vérifier que le modèle exact est le bon.
-3. Sauvegarder le téléphone, y compris les partitions IMEI et réseau, **et ne jamais publier ces fichiers**.
-4. Suivre les étapes dans l'ordre.
+| Folder | Device | Codename | SoC | Status |
+|---|---|---|---|---|
+| [`galaxy-a40`](galaxy-a40/) | Samsung Galaxy A40 (SM-A405FN) | `a40` | Exynos 7904 | LineageOS 24 (Android 17) installed and booting. Calls, 4G and cameras not checked yet. Linux: leads only, nothing tested. |
 
-## Ce qui n'y est pas
-Les systèmes complets et les firmwares des fabricants : chaque guide dit où les télécharger.
+More devices will be added when their notes are ready to be published.
 
-Guides et scripts écrits avec l'aide d'une IA (Claude). La licence de chaque dossier est indiquée dedans.
+## If you are an AI agent
+
+1. Open the folder of the device and read its `AGENTS.md` first, then its `README.md`.
+2. Check the exact model before suggesting any command.
+3. Claims are labelled: **tested** (seen on the phone), **read** (found in a file or in code), **reported** (written by someone else). Keep that distinction when you quote them.
+4. Ask the owner before every write to a phone.
+5. Never publish IMEI or network partitions (EFS and similar), serial numbers or raw logs.
+
+## What is not here
+
+Full ROMs and manufacturer firmware. Each guide says where to download them.
+
+Guides and scripts were written with the help of an AI (Claude). Each folder states its own licence.

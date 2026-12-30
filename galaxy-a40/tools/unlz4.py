@@ -1,5 +1,5 @@
-# decompresse un fichier .lz4 (format frame) avec la liblz4 du systeme
-# usage : unlz4.py entree.lz4 sortie
+# decompresses a .lz4 file (frame format) with the system liblz4
+# usage: unlz4.py input.lz4 output
 import ctypes,ctypes.util,sys
 L=ctypes.CDLL(ctypes.util.find_library('lz4') or 'liblz4.so.1'); L.LZ4F_decompress.restype=ctypes.c_size_t
 s=open(sys.argv[1],'rb').read(); c=ctypes.c_void_p(); L.LZ4F_createDecompressionContext(ctypes.byref(c),100)

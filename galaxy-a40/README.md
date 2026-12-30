@@ -1,113 +1,113 @@
-# Galaxy A40 : LineageOS 24 (Android 17), sans Google
+# Samsung Galaxy A40 (SM-A405FN): LineageOS 24 (Android 17), without Google
 
-Ce qui a marché sur **un seul téléphone**, le 25 décembre 2026. ROM non officielle : à vos risques.
+What worked on **one single phone**, on 25 December 2026. Unofficial ROM: at your own risk.
 
-**Pour reprendre le projet, avec ou sans IA :** commencer par [AGENTS.md](AGENTS.md). Les détails sont dans [docs/technique.md](docs/technique.md), la suite possible (tests, Linux, Android 18) dans [docs/pistes.md](docs/pistes.md).
+**To continue this project, with or without an AI:** start with [AGENTS.md](AGENTS.md). Details are in [docs/technical.md](docs/technical.md), possible next steps (tests, Linux, Android 18) in [docs/next-steps.md](docs/next-steps.md).
 
-## Téléphone testé
+## Tested phone
 
 | | |
 |---|---|
-| Modèle | **SM-A405FN** (nom de code `a40`, Exynos 7904, 4/64 Go) |
-| Firmware Samsung de base | **A405FNXXU4CWC3** (Android 11, mars 2023) |
-| Bootloader | déverrouillé, version 4 (`RP SWREV B:4 K:4 S:4`) |
+| Model | **SM-A405FN** (codename `a40`, Exynos 7904, 4/64 GB) |
+| Base Samsung firmware | **A405FNXXU4CWC3** (Android 11, March 2023) |
+| Bootloader | unlocked, version 4 (`RP SWREV B:4 K:4 S:4`) |
 | KG STATE | `Checking` |
 | PC | Fedora 45, `samloader` 3.0.0, `adb` |
 
-Les autres variantes (A405FM, A405S…) n'ont pas été testées.
+Other variants (A405FM, A405S…) were not tested.
 
-**Vérifié :** la ROM démarre (environ 1 minute), le recovery LineageOS s'ouvre, il installe le zip d'origine par `adb sideload`, et le téléphone redémarre ensuite.
-**Pas encore vérifié :** mise à jour lancée depuis le téléphone (Updater), appels, 4G, appareil photo, empreinte, GPS, NFC, autonomie.
+**Verified:** the ROM boots (about 1 minute), the LineageOS recovery opens, it installs the original zip through `adb sideload`, and the phone boots again afterwards.
+**Not verified yet:** update started from the phone (Updater), calls, 4G, cameras, fingerprint, GPS, NFC, battery life.
 
-## Fichiers
+## Files
 
-| Fichier | Rôle | Origine |
+| File | Purpose | Origin |
 |---|---|---|
-| `fichiers/TWRP_3.6.2_11_Kevios12-a40-Unofficial.img` | recovery qui démarre sur ce téléphone | [Eureka, SourceForge](https://sourceforge.net/projects/eurekaroms/files/Recoveries/A40/TWRP/) |
-| `fichiers/vbmeta-vide.img` | coupe la vérification au démarrage | fabriqué par `outils/vbmeta-vide.py` |
-| `fichiers/update-binary-android14` | installateur compatible avec le noyau de TWRP | tiré d'[/e/OS 4.1.1 pour a40](https://sourceforge.net/projects/eosbuildsronnz98/files/) |
+| `files/TWRP_3.6.2_11_Kevios12-a40-Unofficial.img` | a recovery that boots on this phone | [Eureka, SourceForge](https://sourceforge.net/projects/eurekaroms/files/Recoveries/A40/TWRP/) |
+| `files/empty-vbmeta.img` | turns off verified boot | made by `tools/empty-vbmeta.py` |
+| `files/update-binary-android14` | installer compatible with the TWRP kernel | taken from [/e/OS 4.1.1 for a40](https://sourceforge.net/projects/eosbuildsronnz98/files/) |
 
-À télécharger soi-même :
+To download yourself:
 
-- **LineageOS** : [lineage-24.0-20261013-UNOFFICIAL-a40.zip](https://github.com/Exynos7885-aosp/ota/releases/tag/a40-20261013-211715)
+- **LineageOS**: [lineage-24.0-20261013-UNOFFICIAL-a40.zip](https://github.com/Exynos7885-aosp/ota/releases/tag/a40-20261013-211715)
   SHA-256 `a85de6b63f9085fa584cd53f2a98ce923aafdad7945a5e118e204a44876bc98c`
-- **samloader** : [topjohnwu/samloader-rs](https://github.com/topjohnwu/samloader-rs) (il télécharge aussi le firmware Samsung)
+- **samloader**: [topjohnwu/samloader-rs](https://github.com/topjohnwu/samloader-rs) (it also downloads Samsung firmware)
 
-## Touches
+## Buttons
 
-| Pour | Faire |
+| To | Do |
 |---|---|
-| Mode download | téléphone éteint, tenir **les deux volumes** et brancher le câble, puis appui bref sur **Volume haut** |
-| Recovery | téléphone éteint, tenir **Volume haut + Power** jusqu'au logo |
-| Forcer l'arrêt | tenir **Volume bas + Power** environ 7 secondes |
+| Enter download mode | phone off, hold **both volume keys** and plug in the cable, then short press on **Volume up** |
+| Enter recovery | phone off, hold **Volume up + Power** until the logo |
+| Force power off | hold **Volume down + Power** for about 7 seconds |
 
-## Installation (chemin testé)
+## Installation (tested path)
 
-**Efface tout le téléphone.** Bootloader déjà déverrouillé, `KG STATE : Checking` affiché en mode download.
+**This wipes the whole phone.** Bootloader already unlocked, `KG STATE : Checking` shown in download mode.
 
-1. En mode download, écrire le vbmeta et TWRP (faits ici en deux fois) :
+1. In download mode, write the vbmeta and TWRP (done here in two passes):
    ```
-   samloader flash -p VBMETA fichiers/vbmeta-vide.img --no-reboot
-   samloader flash -p RECOVERY fichiers/TWRP_3.6.2_11_Kevios12-a40-Unofficial.img --no-reboot
+   samloader flash -p VBMETA files/empty-vbmeta.img --no-reboot
+   samloader flash -p RECOVERY files/TWRP_3.6.2_11_Kevios12-a40-Unofficial.img --no-reboot
    ```
-   Remettre le téléphone en mode download entre les deux, puis démarrer directement en recovery.
-2. Dans TWRP, sauvegarder l'IMEI et le réseau sur le PC. **Ne jamais publier ces fichiers.**
+   Put the phone back into download mode between the two, then boot straight into recovery.
+2. In TWRP, back up the IMEI and network partitions to the PC. **Never publish these files.**
    ```
    for p in efs sec_efs cpefs persistent steady param; do
      adb exec-out "cat /dev/block/by-name/$p" > $p.img
    done
    ```
-3. Dans TWRP : **Wipe → Format Data**, taper `yes`.
-4. Corriger le zip (voir « erreur 6 » plus bas), puis l'installer :
+3. In TWRP: **Wipe → Format Data**, type `yes`.
+4. Fix the zip (see "signal: 6" below), then install it:
    ```
-   python3 outils/corrige-zip.py lineage-24.0-20261013-UNOFFICIAL-a40.zip fichiers/update-binary-android14 corrige.zip
-   adb push corrige.zip /tmp/rom.zip
+   python3 tools/fix-rom-zip.py lineage-24.0-20261013-UNOFFICIAL-a40.zip files/update-binary-android14 fixed.zip
+   adb push fixed.zip /tmp/rom.zip
    adb shell twrp install /tmp/rom.zip
    ```
 5. **Reboot → System**.
-6. Une fois LineageOS démarré, remplacer TWRP par le recovery LineageOS (`recovery.img`, dans le zip de la ROM), pour que les mises à jour passent :
+6. Once LineageOS has booted, replace TWRP with the LineageOS recovery (`recovery.img`, inside the ROM zip), so that updates can be installed:
    ```
    unzip lineage-24.0-20261013-UNOFFICIAL-a40.zip recovery.img
    samloader flash -p RECOVERY recovery.img
    ```
 
-**Chemin plus court, sans doute possible mais non testé :** écrire directement le recovery LineageOS à l'étape 1, puis y formater les données et envoyer le zip d'origine avec `adb sideload`. TWRP et la correction du zip deviennent alors inutiles.
+**Shorter path, probably possible but not tested:** write the LineageOS recovery directly in step 1, format data there, then send the original zip with `adb sideload`. TWRP and the zip fix are then not needed.
 
-## Pièges
+## Pitfalls
 
-- **Ne jamais désactiver « Déverrouillage OEM » ni reverrouiller le bootloader.** Il refuserait de démarrer LineageOS.
-- **`KG STATE : Prenormal`** : tout fichier non officiel est refusé (« only official binaries are allowed »). Ici, l'état est passé à `Checking` quelques heures plus tard, après une réinitialisation, « Déverrouillage OEM » activé et un démarrage sous One UI. La cause exacte n'est pas connue.
-- **Boucle de démarrage sans fin** : le bootloader mémorise le mode recovery et y retourne à chaque démarrage. Un recovery qui plante fait donc boucler le téléphone, même si Android est intact. Solution : mode download, puis un autre recovery.
-- **Recoveries qui bouclent sur ce téléphone** : TWRP officiel 3.7.0_9-0 et recovery d'/e/OS 4.1.1.
-- **Réinstaller le firmware Samsung sans son recovery** ne répare pas la boucle : ce firmware demande lui-même un passage en recovery.
-- **« Updater process ended with signal: 6 »** (erreur 6) : l'installateur d'Android 17 a besoin de `MADV_WIPEONFORK`, absent du noyau de TWRP. Rien n'est écrit. `outils/corrige-zip.py` remplace seulement l'installateur. TWRP 3.6.1, OrangeFox R11.1 et PBRP 3.1.0 ont le même noyau que TWRP 3.6.2, donc sans doute le même problème.
-- **Données non chiffrées** : avec le téléphone et un câble, quelqu'un peut lire les fichiers sans le code. Même chose avec /e/OS 4.1.1.
-- **Bootloader version 4 irréversible** : impossible de revenir à un firmware Samsung plus ancien.
-- **« Transfer timed out »** : la session USB est périmée. Quitter le mode download, y revenir, et lancer le flash en première commande.
-- **Même identifiant USB** (`04e8:685d`) en mode download et sous LineageOS : ne pas s'y fier pour savoir où en est le téléphone.
-- **Applis 32 bits** : la ROM est 64 bits uniquement.
+- **Never turn off "OEM unlocking" and never relock the bootloader.** It would refuse to boot LineageOS.
+- **`KG STATE : Prenormal`**: every unofficial file is refused ("only official binaries are allowed"). Here the state became `Checking` a few hours later, after a factory reset, "OEM unlocking" turned on and one boot into One UI. The exact cause is unknown.
+- **Endless boot loop**: the bootloader remembers recovery mode and goes back to it at every boot. A crashing recovery therefore makes the phone loop, even if Android is intact. Fix: download mode, then another recovery.
+- **Recoveries that loop on this phone**: official TWRP 3.7.0_9-0 and the /e/OS 4.1.1 recovery.
+- **Reinstalling the Samsung firmware without its recovery** does not fix the loop: that firmware itself requests a pass through recovery.
+- **"Updater process ended with signal: 6"** (error 6): the Android 17 installer needs `MADV_WIPEONFORK`, which the TWRP kernel lacks. Nothing is written. `tools/fix-rom-zip.py` replaces only the installer. TWRP 3.6.1, OrangeFox R11.1 and PBRP 3.1.0 have the same kernel as TWRP 3.6.2, so probably the same problem.
+- **Data is not encrypted**: with the phone and a cable, someone can read the files without the PIN. Same with /e/OS 4.1.1.
+- **Bootloader version 4 cannot be undone**: going back to an older Samsung firmware is impossible.
+- **"Transfer timed out"**: the USB session is stale. Leave download mode, enter it again, and run the flash as the very first command.
+- **Same USB ID** (`04e8:685d`) in download mode and under LineageOS: do not rely on it to know what state the phone is in.
+- **32-bit apps**: the ROM is 64-bit only.
 
-## Outils
+## Tools
 
-| Script | Rôle |
+| Script | Purpose |
 |---|---|
-| `outils/corrige-zip.py` | remplace l'installateur d'une ROM, contrôle que rien d'autre ne change |
-| `outils/controle-rom.py` | prépare un script qui relit les partitions du téléphone et les compare à la ROM (module Python `brotli`) |
-| `outils/essai-recovery.sh` | écrit un recovery et surveille s'il démarre (attend `samloader` dans `outils/`) |
-| `outils/vbmeta-vide.py` | fabrique `vbmeta-vide.img` |
-| `outils/infos-recovery.py` | avant d'écrire un recovery, vérifie s'il a le même noyau que BOOT |
-| `outils/analyse-rom.py` | lit une ROM sans l'installer : chiffrement, version, traces de Google (`brotli`) |
-| `outils/extrait-partition.py` | reconstruit l'image `vendor` ou `system` d'une ROM (`brotli`) |
-| `outils/infos-pit.py` | liste les partitions d'un fichier PIT Samsung |
-| `outils/infos-boot.py`, `infos-dtbo.py`, `ramdisk.py`, `compare-fdt.py` | inspectent les images boot, dtbo et recovery |
-| `outils/telecharge.sh`, `zip-distant.py`, `unlz4.py`, `surveille-usb.sh` | utilitaires : gros téléchargements, extraction, suivi USB |
+| `tools/fix-rom-zip.py` | replaces the installer of a ROM, checks that nothing else changes |
+| `tools/verify-installed-rom.py` | builds a script that reads the phone partitions back and compares them to the ROM (Python module `brotli`) |
+| `tools/test-recovery.sh` | writes a recovery and watches whether it boots (expects `samloader` in `tools/`) |
+| `tools/empty-vbmeta.py` | makes `empty-vbmeta.img` |
+| `tools/recovery-info.py` | before writing a recovery, checks whether it has the same kernel as BOOT |
+| `tools/inspect-rom.py` | reads a ROM without installing it: encryption, version, traces of Google (`brotli`) |
+| `tools/extract-partition.py` | rebuilds the `vendor` or `system` image of a ROM (`brotli`) |
+| `tools/pit-info.py` | lists the partitions of a Samsung PIT file |
+| `tools/boot-info.py`, `dtbo-info.py`, `ramdisk.py`, `compare-fdt.py` | inspect boot, dtbo and recovery images |
+| `tools/download.sh`, `remote-unzip.py`, `unlz4.py`, `watch-usb.sh` | helpers: large downloads, extraction, USB tracking |
 
-Après installation, `controle-rom.py` signale `system` comme différent : c'est normal, l'installation modifie la date de montage dans l'en-tête de cette partition.
+After installation, `verify-installed-rom.py` reports `system` as different: this is normal, the installation changes the mount date in the header of that partition.
 
 ## Licence
 
-Scripts et documentation : [MIT](LICENSE). L'image TWRP et `update-binary-android14` viennent d'autres projets et gardent leurs propres licences.
+Scripts and documentation: [MIT](LICENSE). The TWRP image and `update-binary-android14` come from other projects and keep their own licences.
 
-## Merci à
+## Thanks to
 
-[Gabriel2392](https://github.com/Gabriel2392) (LineageOS 24, [discussion XDA](https://xdaforums.com/t/rom-unofficial-lineageos-24-0-cp2a-a40.4803069/)), Kevios12 et l'équipe Eureka (TWRP), ronnz98 (/e/OS), topjohnwu (samloader), LineageOS.
+[Gabriel2392](https://github.com/Gabriel2392) (LineageOS 24, [XDA thread](https://xdaforums.com/t/rom-unofficial-lineageos-24-0-cp2a-a40.4803069/)), Kevios12 and the Eureka team (TWRP), ronnz98 (/e/OS), topjohnwu (samloader), LineageOS.

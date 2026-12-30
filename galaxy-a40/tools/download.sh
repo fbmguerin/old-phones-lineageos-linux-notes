@@ -1,6 +1,6 @@
 #!/bin/bash
-# telecharge un gros fichier en 8 morceaux paralleles, reprend un debut existant, verifie le SHA-256
-# usage : telecharge.sh url fichier taille sha256
+# downloads a large file in 8 parallel parts, resumes an existing start, checks the SHA-256
+# usage: download.sh url file size-in-bytes sha256
 set -u
 URL=$1; F=$2; N=$3; SHA=$4; K=8
 P="$F.parts"; mkdir -p "$P"
@@ -13,5 +13,5 @@ for i in $(seq 1 $K); do
   curl -fsS --retry 5 --retry-all-errors -r $a-$b -o "$P/$(printf %02d "$i")" "$U" &
 done
 wait
-cat "$P"/?? > "$F" && [ "$(stat -c %s "$F")" = "$N" ] || { echo "taille incorrecte"; exit 2; }
+cat "$P"/?? > "$F" && [ "$(stat -c %s "$F")" = "$N" ] || { echo "wrong size"; exit 2; }
 echo "$SHA  $F" | sha256sum -c && rm -r "$P"

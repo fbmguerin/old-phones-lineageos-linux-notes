@@ -1,5 +1,5 @@
-# lit une ROM (new.dat.br) sans l'installer : /data chiffre ou non, proprietes, traces d'applis Google
-# usage : analyse-rom.py rom.zip partition
+# reads a ROM (new.dat.br) without installing it: /data encrypted or not, properties, traces of Google apps
+# usage: inspect-rom.py rom.zip partition
 import zipfile, brotli, sys
 z = zipfile.ZipFile(sys.argv[1]); part = sys.argv[2]
 d = brotli.Decompressor(); f = z.open(part + '.new.dat.br')
@@ -22,10 +22,10 @@ while True:
             i = b.find(k, i + len(k))
     for k in apps: compte[k] = compte.get(k, 0) + x.count(k)
     tail = b[-1024:]
-print('==', part, n >> 20, 'Mo')
+print('==', part, n >> 20, 'MB')
 for l in lignes:
     t = l.decode('latin1').strip()
     print('  ', t[:300])
     if '/data' in t and 'by-name/userdata' in t and ('ext4' in t or 'f2fs' in t):
-        print('      -> chiffrement :', 'OUI' if 'fileencryption=' in t else 'NON')
-print('   mentions :', {k.decode(): v for k, v in compte.items()})
+        print('      -> encryption:', 'YES' if 'fileencryption=' in t else 'NO')
+print('   mentions:', {k.decode(): v for k, v in compte.items()})

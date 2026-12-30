@@ -1,5 +1,5 @@
-# prepare le controle d'une ROM installee : empreintes attendues + script qui relit le telephone
-# usage : controle-rom.py rom.zip script-a-envoyer.sh
+# prepares the check of an installed ROM: expected checksums + a script that reads the phone back
+# usage: verify-installed-rom.py rom.zip script-to-push.sh
 import zipfile, brotli, hashlib, sys
 z = zipfile.ZipFile(sys.argv[1]); sh = ['#!/system/bin/sh']
 for p in ('system', 'vendor'):
@@ -16,9 +16,9 @@ for p in ('system', 'vendor'):
                 cmds.append('dd if=/dev/block/by-name/%s bs=4096 skip=%d count=%d 2>/dev/null' % (p, s, e - s)); blocs += e - s
     assert blocs * 4096 == n, (p, blocs * 4096, n)
     sh.append('g=$( { %s; } | sha256sum | cut -c1-64 )' % '; '.join(cmds))
-    sh.append('[ "$g" = %s ] && echo "%s : identique (%d Mo relus)" || echo "%s : DIFFERENT $g"' % (h.hexdigest(), p, n >> 20, p))
+    sh.append('[ "$g" = %s ] && echo "%s: identical (%d MB read back)" || echo "%s: DIFFERENT $g"' % (h.hexdigest(), p, n >> 20, p))
 for p in ('boot', 'dtb', 'dtbo'):
     b = z.read(p + '.img')
     sh.append('g=$(head -c %d /dev/block/by-name/%s | sha256sum | cut -c1-64)' % (len(b), p))
-    sh.append('[ "$g" = %s ] && echo "%s : identique (%d octets)" || echo "%s : DIFFERENT $g"' % (hashlib.sha256(b).hexdigest(), p, len(b), p))
-open(sys.argv[2], 'w').write('\n'.join(sh) + '\n'); print('script pret,', len(sh), 'lignes')
+    sh.append('[ "$g" = %s ] && echo "%s: identical (%d bytes)" || echo "%s: DIFFERENT $g"' % (hashlib.sha256(b).hexdigest(), p, len(b), p))
+open(sys.argv[2], 'w').write('\n'.join(sh) + '\n'); print('script ready,', len(sh), 'lines')

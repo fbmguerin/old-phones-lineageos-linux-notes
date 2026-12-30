@@ -1,5 +1,5 @@
-# compare deux arbres materiels (FDT) contenus dans des tables dtb/dtbo Android ou des images recovery v1
-# usage : compare-fdt.py a.img numeroA b.img numeroB
+# compares two device trees (FDT) found in Android dtb/dtbo tables or v1 recovery images
+# usage: compare-fdt.py a.img indexA b.img indexB [max-lines]
 import struct,sys
 def fdts(p):
     d=open(p,'rb').read()
@@ -23,7 +23,7 @@ a,ia,b,ib=sys.argv[1],int(sys.argv[2]),sys.argv[3],int(sys.argv[4]); x=flat(fdts
 skip=('phandle','__symbols__','__fixups__','__local_fixups__')
 f=lambda d:{k:v for k,v in d.items() if not any(s in k for s in skip)}
 x,y=f(x),f(y); ch=[k for k in x if k in y and x[k]!=y[k]]
-print('==',a.split('/')[-1],ia,'contre',b.split('/')[-1],ib,': elements',len(x),len(y),'| absents',len(set(x)-set(y)),'| ajoutes',len(set(y)-set(x)),'| modifies',len(ch))
+print('==',a.split('/')[-1],ia,'versus',b.split('/')[-1],ib,': items',len(x),len(y),'| missing',len(set(x)-set(y)),'| added',len(set(y)-set(x)),'| changed',len(ch))
 if len(sys.argv)>5:
     for t,s in(('-',sorted(set(x)-set(y))),('+',sorted(set(y)-set(x))),('~',ch)):
         for k in s[:int(sys.argv[5])]: print(' ',t,k[:150])

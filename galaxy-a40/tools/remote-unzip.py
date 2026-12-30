@@ -1,5 +1,5 @@
-# extrait quelques fichiers d'un gros zip distant avec des requetes HTTP partielles
-# usage : zip-distant.py url-du-zip dossier fichier [...]
+# extracts a few files from a large remote zip with partial HTTP requests
+# usage: remote-unzip.py zip-url folder file [...]
 import sys,io,zipfile,urllib.request,os
 class R(io.RawIOBase):
     B=16<<20

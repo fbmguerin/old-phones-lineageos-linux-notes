@@ -1,13 +1,13 @@
-# tout est ignore par defaut : sauvegardes IMEI, firmware Samsung, ROM et journaux ne doivent jamais partir
+# everything is ignored by default: IMEI backups, Samsung firmware, ROMs and logs must never be published
 /*
 !/.gitignore
 !/README.md
 !/LICENSE
 !/AGENTS.md
 !/docs/
-!/fichiers/
-!/outils/
+!/files/
+!/tools/
 vm/
-outils/*
-!outils/*.py
-!outils/*.sh
+tools/*
+!tools/*.py
+!tools/*.sh

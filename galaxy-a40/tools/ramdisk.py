@@ -1,5 +1,5 @@
-# noyau et ramdisk d'une image recovery : empreintes, format, proprietes, fstab
-# usage : ramdisk.py recovery.img [...]
+# kernel and ramdisk of a recovery image: checksums, format, properties, fstab
+# usage: ramdisk.py recovery.img [...]
 import struct,sys,hashlib,gzip,lzma
 def cpio(b):
     o=0
@@ -10,10 +10,10 @@ def cpio(b):
 for p in sys.argv[1:]:
     d=open(p,'rb').read(); ks,_,rs=struct.unpack('<3I',d[8:20]); pg=struct.unpack('<I',d[36:40])[0]; r=lambda x:(x+pg-1)//pg*pg
     k=d[pg:pg+ks]; rd=d[pg+r(ks):pg+r(ks)+rs]
-    print('==',p.split('/')[-1],'| noyau sha256',hashlib.sha256(k).hexdigest()[:16],'| ramdisk',rd[:4].hex())
+    print('==',p.split('/')[-1],'| kernel sha256',hashlib.sha256(k).hexdigest()[:16],'| ramdisk',rd[:4].hex())
     try: b=gzip.decompress(rd) if rd[:2]==b'\x1f\x8b' else lzma.decompress(rd)
-    except Exception as e: print('  ramdisk non lu',e); continue
-    F=dict(cpio(b)); print('  fichiers',len(F),'| init.recovery:',[n for n in F if n.startswith('init.recovery')])
+    except Exception as e: print('  ramdisk not read',e); continue
+    F=dict(cpio(b)); print('  files',len(F),'| init.recovery:',[n for n in F if n.startswith('init.recovery')])
     for n in ('prop.default','default.prop'):
         if n in F and F[n]:
             print('  ',' ; '.join(l for l in F[n].decode('latin1').split('\n') if any(x in l for x in('ro.product.device=','ro.twrp','ro.build.version.release=','ro.adb.secure','ro.build.date=','ro.bootimage.build.date=','ro.product.system.device','ro.build.version.security_patch','ro.debuggable','ro.build.type')))[:600])
